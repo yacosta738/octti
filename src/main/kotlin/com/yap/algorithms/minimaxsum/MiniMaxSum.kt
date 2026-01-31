@@ -11,19 +11,16 @@ import kotlin.text.*
  */
 
 fun miniMaxSum(arr: Array<Int>): Unit {
-    var answer: Pair<Int, Int> = Pair(Int.MAX_VALUE, 0) // left min, right max
+    var total = 0L
+    var min = Long.MAX_VALUE
+    var max = Long.MIN_VALUE
 
-    for (i in arr.indices){
-        val newArr = arr.filterIndexed { index, _ -> index != i }.toTypedArray()
-        val sum =  newArr.sum()
-        if (answer.first > sum){
-            answer = answer.copy(first = sum)
-        }
-        if (answer.second < sum){
-            answer = answer.copy(second = sum)
-        }
+    for (num in arr) {
+        total += num
+        if (num < min) min = num.toLong()
+        if (num > max) max = num.toLong()
     }
-    println("${answer.first} ${answer.second}")
+    println("${total - max} ${total - min}")
 }
 
 fun main(args: Array<String>) {
